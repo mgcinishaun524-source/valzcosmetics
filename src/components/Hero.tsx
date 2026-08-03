@@ -81,8 +81,6 @@ export default React.memo(function Hero({ onLearnMore }: HeroProps) {
                 alt="Bespoke luxury welcoming spa and botanical display at Valz Cosmetics Bulawayo boutique"
                 width={800}
                 height={1000}
-                fetchPriority="high"
-                priority={true}
                 loading="eager"
                 decoding="async"
                 className="w-full h-full object-cover scale-102 transition-transform duration-[6s] ease-out hover:scale-105"

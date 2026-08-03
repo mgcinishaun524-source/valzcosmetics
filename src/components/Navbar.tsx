@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, ShoppingBag, Globe } from "lucide-react";
 import Logo from "./Logo";
@@ -14,7 +14,7 @@ export default React.memo(function Navbar({ onOpenBag, cartCount }: NavbarProps)
 
   useEffect(() => {
     let ticking = false;
-    const handleScroll = useCallback(() => {
+    const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           setScrolled(window.scrollY > 50);
@@ -22,7 +22,7 @@ export default React.memo(function Navbar({ onOpenBag, cartCount }: NavbarProps)
         });
         ticking = true;
       }
-    }, []);
+    };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
